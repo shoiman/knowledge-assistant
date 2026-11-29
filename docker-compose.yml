@@ -2,6 +2,15 @@
 # Run:  docker compose up --build
 # Ollama runs on the host (not in Docker) to save memory.
 services:
+  gateway:
+    build: ../gateway-service
+    environment:
+      KNOWLEDGE_URL: http://app:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - app
+    mem_limit: 256m
   postgres:
     image: pgvector/pgvector:pg17
     restart: unless-stopped

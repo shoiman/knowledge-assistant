@@ -8,6 +8,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.ollama.OllamaChatModel;
+import java.time.Duration;
+
 
 @Configuration
 public class AiConfig {
@@ -40,11 +43,12 @@ public class AiConfig {
      }
 
      @Bean
-     ChatModel
-    chatModel(@Value("${ollama.base-url}") String baseUrl) {
-            return dev.langchain4j.model.ollama.OllamaChatModel.builder()
-                    .baseUrl(baseUrl)
-                    .modelName("llama3.2:3b")
-                    .build();
-        }
+public ChatModel chatModel(@Value("${ollama.base-url}") String baseUrl) {
+    return OllamaChatModel.builder()
+            .baseUrl(baseUrl)
+            .modelName("llama3.2:3b")
+            .temperature(0.0)
+            .timeout(Duration.ofMinutes(2))
+            .build();
+}
 }
